@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Headlight Rescue — Logo Concepts</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #111;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+  }
+  h1 {
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 40px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1100px;
+    width: 100%;
+  }
+  .card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    transition: border-color 0.3s;
+  }
+  .card:hover { border-color: #444; }
+  .card img {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #666;
+  }
+  .title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #eee;
+    text-align: center;
+  }
+  .tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .tag {
+    background: #2a2a2a;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    color: #aaa;
+  }
+</style>
+</head>
+<body>
+  <h1>Headlight Rescue — Logo Redesign Concepts</h1>
+  <div class="grid">
+    <div class="card">
+      <span class="label">Concept A</span>
+      <img src="logo_concept_a.png" alt="Logo Concept A">
+      <div class="title">Shield / Blue Beam</div>
+      <div class="tags">
+        <span class="tag">Navy Blue</span>
+        <span class="tag">Electric Blue</span>
+        <span class="tag">White</span>
+      </div>
+      <p style="color:#777; font-size:0.85rem; text-align:center;">Trustworthy · Authoritative · Modern</p>
+    </div>
+    <div class="card">
+      <span class="label">Concept B</span>
+      <img src="logo_concept_b.png" alt="Logo Concept B">
+      <div class="title">Horizontal Lockup / Gold Accent</div>
+      <div class="tags">
+        <span class="tag">Charcoal</span>
+        <span class="tag">Warm Gold</span>
+        <span class="tag">White</span>
+      </div>
+      <p style="color:#777; font-size:0.85rem; text-align:center;">Premium · Clean · Versatile</p>
+    </div>
+  </div>
+</body>
+</html>
