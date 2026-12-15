@@ -264,8 +264,9 @@ p{color:var(--white-60);line-height:1.7}
   width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;
   display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;flex-shrink:0;margin-top:2px;
 }
-.why-feature strong{display:block;margin-bottom:0.25rem;color:var(--white);font-size:0.95rem}
+.why-feature > div > strong{display:block;margin-bottom:0.25rem;color:var(--white);font-size:0.95rem}
 .why-feature p{font-size:0.85rem;color:var(--white-60)}
+.why-feature p strong{color:var(--white)}
 
 .stat-card-group{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 .big-stat{
@@ -627,6 +628,9 @@ select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csv
 
 /* ── Pricing 2-col ── */
 .pricing-grid-2{grid-template-columns:repeat(2,1fr);max-width:780px;margin:0 auto}
+.pricing-grid-2{align-items:stretch}
+.pricing-grid-2 .pricing-card{display:flex;flex-direction:column}
+.pricing-grid-2 .pricing-card .btn{margin-top:auto}
 .pricing-ideal-badge{
   font-size:0.78rem;color:var(--gray-600);font-style:italic;
   margin-bottom:1rem;line-height:1.4;
