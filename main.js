@@ -15,14 +15,12 @@ function initComparison() {
   const slider = document.getElementById('comparison-slider');
   if (!slider) return;
 
-  const before = slider.querySelector('.comparison-before');
-  const handle = document.getElementById('comparison-handle');
   let dragging = false;
 
   function setPosition(pct) {
     pct = Math.max(5, Math.min(95, pct));
-    before.style.width = pct + '%';
-    handle.style.left = pct + '%';
+    slider.style.setProperty('--split', pct + '%');
+    slider.setAttribute('aria-valuenow', Math.round(pct));
   }
 
   function getPercent(e) {
@@ -34,12 +32,27 @@ function initComparison() {
   // Start at 50%
   setPosition(50);
 
-  slider.addEventListener('mousedown', e => { dragging = true; setPosition(getPercent(e)); e.preventDefault(); });
-  slider.addEventListener('touchstart', e => { dragging = true; setPosition(getPercent(e)); }, { passive: true });
+  slider.addEventListener('mousedown', e => {
+    dragging = true;
+    slider.classList.add('dragging');
+    setPosition(getPercent(e));
+    e.preventDefault();
+  });
+  slider.addEventListener('touchstart', e => {
+    dragging = true;
+    slider.classList.add('dragging');
+    setPosition(getPercent(e));
+  }, { passive: true });
   window.addEventListener('mousemove', e => { if (dragging) setPosition(getPercent(e)); });
   window.addEventListener('touchmove', e => { if (dragging) setPosition(getPercent(e)); }, { passive: true });
-  window.addEventListener('mouseup', () => dragging = false);
-  window.addEventListener('touchend', () => dragging = false);
+  window.addEventListener('mouseup', () => { dragging = false; slider.classList.remove('dragging'); });
+  window.addEventListener('touchend', () => { dragging = false; slider.classList.remove('dragging'); });
+
+  slider.addEventListener('keydown', e => {
+    const cur = parseFloat(slider.getAttribute('aria-valuenow')) || 50;
+    if (e.key === 'ArrowLeft') { setPosition(cur - 5); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { setPosition(cur + 5); e.preventDefault(); }
+  });
 }
 
 // ── Scroll Animations ──────────────────────────────────────
